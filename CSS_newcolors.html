@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            background-color: grey;
+            color:white;
+            line-height: 20px;
+            font-weight: 200;
+        }
+
+        h1{
+            color:yellow
+        }
+    </style>
+</head>
+<body>
+    <p><h1>HWB</h1>
+        HWB stands for Hue, Whiteness, and Blackness and it's a color model that represents colors in terms of their hue, combined whiteness, and combined blackness. It's particularly useful for creating color palettes and specifying colors in a way that's intuitive for designers.
+
+     <dl><dd>Here's a breakdown of each component:
+        <ul>
+        
+    <li>Hue: This represents the pure color, without any white or black added. It's expressed as an angle on the color wheel, typically ranging from 0 to 360 degrees, where 0 and 360 represent red, 120 represents green, and 240 represents blue.</li>
+        
+    <li>Whiteness: This represents the amount of white mixed with the hue. It's a percentage value, ranging from 0% (no white added, fully saturated color) to 100% (fully white).</li>
+        
+    <li>Blackness: This represents the amount of black mixed with the hue. Like whiteness, it's also a percentage value, ranging from 0% (no black added, fully saturated color) to 100% (fully black).</li>
+    </ul>
+    </dd>
+    </dl>
+        HWB is especially useful for creating colors with consistent perceived brightness or lightness, as adjusting the whiteness and blackness allows you to control how light or dark the color appears without significantly affecting its hue.<br><br>
+<p><h1>LCH</h1></p>
+LCH stands for Lightness, Chroma, and Hue, which is a color model used in CSS to specify colors. It's an alternative representation of colors, similar to LAB and HSL, but with some distinct advantages.
+<dl><dd>
+<ul>
+Here's a breakdown of each component in LCH:
+
+<li>Lightness (L): This component represents the perceived lightness of the color, similar to the L component in LAB and HSL. It ranges from 0 to 100, where 0 represents black and 100 represents white.</li>
+
+<li>Chroma (C): Chroma represents the colorfulness of the color. It indicates how much the color differs from a neutral gray of the same lightness. Higher chroma values indicate more vivid and saturated colors.</li>
+
+<li>Hue (H): Hue represents the pure color without any white or black added. It's expressed as an angle on the color wheel, typically ranging from 0 to 360 degrees, where 0 and 360 represent red, 120 represents green, and 240 represents blue.</li>
+</dd>
+</dl>
+</ul>
+
+LCH is advantageous because it provides a more intuitive and perceptually uniform way to specify colors compared to other color models like RGB. LCH color values are more closely aligned with how humans perceive color, making it easier to work with colors in CSS.
+    </p>
+    <p><h1>LAB</h1>
+        In CSS, LAB refers to the Lab color space, which is a color model that describes how humans perceive color. LAB stands for Lightness, A channel, and B channel.
+<dl><dd>Here's a brief overview of each component:
+    <ul>
+
+<li>Lightness (L): This channel represents the perceived intensity of the color, ranging from pure black to pure white.</li>
+
+<li>A channel: This channel represents the color on a green to red axis. Negative values represent green, and positive values represent red.</li>
+
+<li>B channel: This channel represents the color on a blue to yellow axis. Negative values represent blue, and positive values represent yellow.</li>
+</ul>
+</dd>
+The LAB color space is designed to be device-independent, meaning that LAB values should be consistent across different devices and color profiles. This makes it useful for specifying colors in a way that's not tied to a particular display or output device.
+
+</dl>
+    </p>
+
+    <p><h1>OKLAB</h1>
+    OKLAB is a perceptually uniform color space designed for digital imaging and graphics. It stands for "optimized perceptual lightness in a color space model." Developed by Google, OKLAB aims to provide a color space that is more perceptually uniform and efficient for digital image processing compared to traditional color spaces like RGB or LAB.
+    <dl>
+        <dd>
+            In OKLAB:
+            <ol>
+<li>Luminance (O): The O channel represents the perceived lightness of the color, similar to the L channel in LAB. However, OKLAB uses a different formula to calculate lightness, which is optimized for digital images.
+
+ <li>Chroma (K): The K channel represents the colorfulness of the color. Higher values indicate more saturated colors.</li>
+    
+ <li> A channel (A): The A channel represents the green-red axis, similar to the A channel in LAB.</li>
+    
+ <li> B channel (B): The B channel represents the blue-yellow axis, similar to the B channel in LAB.</li>
+    
+ <li> OKLAB is designed to be more perceptually uniform than LAB, meaning that a change of the same magnitude in any direction should result in a similar perceptual change in color. This makes OKLAB particularly useful for digital imaging tasks such as color correction, image editing, and color manipulation.</li><br><br>
+
+</ol>
+ </dd>
+ </dl>
+ </p>
+
+ <p>
+    <dl>
+        <h1>OKLCH</h1>
+        <dd>oklch() is a new way to define CSS colors. In oklch(L C H) or oklch(L C H / a) each item corresponds as follows:</dd>
+        <ul>
+            <li>L is perceived lightness (0%-100%). “Perceived” means that it has consistent lightness for our eyes, unlike L in hsl().</li>
+
+             <li> C is chroma, from gray to the most saturated color.</li>
+                
+             <li> H is the hue angle (0-360).</li>
+                
+            <li>a is opacity (0-1 or 0-100%).</li>
+        </ul>
+        <h3>The benefits of OKLCH:</h3>
+        <ol>
+            <li>OKLCH frees designers from the need to manually choose every color. They can define a formula, choose a few colors, and an entire design system palette is automatically generated.</li>
+
+            <li>OKLCH can be used for wide-gamut P3 colors. For instance, new devices (like those from Apple) can display more colors than old sRGB monitors, and we can use OKLCH to specify these new colors.</li>
+                
+            <li>Unlike hsl(), OKLCH is better for color modifications and palette generation. It uses perceptual lightness, so no more unexpected results, like we had with darken() in Sass.</li>
+                
+            <li>Further, with its predictable lightness, OKLCH provides better a11y.</li>
+                
+            <li>Unlike rgb() or hex (#ca0000), OKLCH is human readable. You can quickly and easily know which color an OKLCH value represents simply by looking at the numbers. OKLCH works like HSL, but it encodes lightness better than HSL.</li>
+        </ol>
+        But, that being said, alongside OKLCH comes two challenges:
+        <0l>
+            <li>With OKLCH and LCH, not all combinations of L, C, and H will result in colors that are supported by every monitor. Although browsers will try to find the closest supported color, it’s still safer to check colors using our color picker.</li>
+
+            <li>OKLCH is a new color space. At the time of this writing in 2023, its ecosystem is still limited, but we already have a palette generator, color picker, and many converters.</li>
+        </ol>
+    </dl>
+</body>
+</html>

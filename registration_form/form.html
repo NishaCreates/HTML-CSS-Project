@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        form{
+            background-color:#93b8f3  ;
+            width:650px;
+            padding:10px;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <p>
+    <h1 style align="center">Registration Form</h1>
+    <h6 style align="center"><i>Fill out the form carefully for registration</i></h6></p>
+
+    
+    <table>
+    <tr>
+        <td><label>Student Name</label></td>
+    <td>
+        <input type="fistname" placeholder="FirstName">
+        <input type="lastname" placeholder="LastName">
+    </td>
+    </tr>
+    <tr>
+    <td><label>E-mail Id</label></td>
+    <td>
+        <input type="email" placeholder="nisha@" required>
+    </td>
+    </tr>
+    
+    <tr>
+    <td><label>Gender</label></td>
+    <td>
+        <input type="radio" name="Gender">Male
+        <input type="radio" name="Gender">Female
+    </td>
+    </tr>
+    
+    <tr>
+    <td><label>Enter the DOB</label></td>
+    <td><input type="date">
+    </td>
+    <tr>
+    <td>
+       <label>Education Qualification</label></td>
+       <td>
+       <select>
+        <option>Select Option</option>
+        <option>10<sup>th</sup></option>
+        <option>12<sup>th</sup></option>
+        <option>Diplome</option>
+        <option>Graduation</option>
+        <option>Post-Graduation</option>
+      </select></td>
+      </tr>
+      <tr>
+        <td><label>Skills</label></td>
+        <td><input type="checkbox" name="Skills">Java
+            <input type="checkbox" name="Skills">Python
+            <input type="checkbox" name="Skills">C#
+            <input type="checkbox" name="Skills">C++
+    </td>
+    </tr>
+
+      <tr>
+        <td><label>Address</label></td>
+        <td><textarea rows="5" cols="19" placeholder="Address"></textarea></td>
+      </tr>
+      <tr>
+        <td><label>Phone No:</label></td>
+        <td><input type="number" name="number"></td>
+      </tr>
+      <tr>
+        <td><label>Country</label></td>
+        <td><select>
+            <option>Select Country</option>
+            <option>India</option>
+            <option>UAE</option>
+            <option>singapore</option>
+            <option>USA</option>
+            <option>UK</option>
+    </td>
+    </tr>
+      <tr>
+        <td><label>Photo</label></td>
+        <td><input type="file">  </td>
+      </tr>
+
+      <tr>
+        <td><input type="submit" value="Submit" color="green"    ></td>
+        <td><input type="reset" value="Reset"></td>
+      </tr>
+    </table>
+    </form>
+</body>
+</html>

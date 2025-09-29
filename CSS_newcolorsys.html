@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h3{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-weight: 200;
+            font-style: normal;
+            background-color: aqua;
+        }
+        *{
+            text-align:left;
+            font-style: oblique;
+            font-weight: 400;
+            font-family:'Times New Roman', Times, serif;
+            line-height: 20px;
+            font-size: ;
+        }
+    </style>
+</head>
+<body>
+    <p>
+        <dl>
+        <h1><dt>HWB</dt></h1>
+        HWB stands for Hue, Whiteness, and Blackness. While it shares the hue component with other models like HSL, its unique focus on color purity and luminance sets it apart:
+    <ul>
+        <li>Hue: Denotes the type of color, represented as a degree between 0 and 360 on the color wheel. For example, 0° signifies red, 120° represents green, and 240° is blue.</li>
+        <li>Whiteness: Quantifies the amount of white present in a color, measured as a percentage. A higher whiteness leads to a more faded version of the hue.</li>
+        <li>Blackness: Indicates the black content in the color, also as a percentage. As the value rises, the color darkens.</li>
+    </ul>
+    <h3>Benefits of using HWB</h3>
+    <ul>
+    <li>Natural Descriptions: HWB mirrors how humans often describe colors, making it a logical and intuitive choice.</li>
+
+    <li>Fine-tuned Adjustments: Manipulating color purity and depth is effortless with the distinct whiteness and blackness metrics.</li>
+
+    <li>Design Consistency: By keeping a hue constant and varying its white and black components, designers can achieve uniform color palettes.</li>
+
+    <li>Evolving Web Support: Modern design tools and browsers are increasingly accommodating HWB, reflecting its growing significance.</li>
+    </li>
+    </ul>
+    <h3>Incorporating HWB in Your Designs</h3>
+    <ul>
+        <li>Selecting a Hue: Start by choosing a hue from the color wheel that matches your design ethos.</li>
+
+        <li>Tweaking Whiteness & Blackness: Use the whiteness and blackness sliders to pinpoint the desired shade for your project.</li>
+            
+        <li>Swift Conversion with Our Tool: Utilize our online tool to easily switch between HWB and other color models, ensuring cross-platform compatibility.</li>
+    </ul>
+    </dl>
+    </p>
+
+    <p>
+        <image src="C:\Users\nisha\OneDrive\Desktop\MARCHFULLSTACKDEVELOPMENT\assets\CSS_task\4-modern-css-color.png" height="200" width="900"></image>
+    </p>
+    <p>
+        <h1>LCH</h1>
+            CSS Color 4 defines lch() colors, among other things, and as of recently, all major browsers have started implementing them or are seriously considering it:
+            <ul>
+                <li>Safari is already implementing,</li>
+
+                    <li>Chrome is about to,</li>
+                    
+                    <li>and Firefox is discussing it.</li>
+        </ul>
+        LCH is a color space that has several advantages over the RGB/HSL colors we’re familiar with in CSS. In fact, I’d go as far as to call it a game-changer, and here’s why.
+    </p>
+    <dl>
+    <p><h3>LCH (and Lab) is perceptually uniform</h3></p>
+    <dd>The new CSS Color 4 specification has added the new oklch() notation for declaring colors. In this article, we explain why this is important for design systems and color palettes.</dd>
+    <dd>In LCH, the same numerical change in coordinates produces the same perceptual color difference. This property of a color space is called “perceptual uniformity”. RGB or HSL are not perceptually uniform. A very illustrative example is the following</dd>
+
+<image src="C:\Users\nisha\OneDrive\Desktop\MARCHFULLSTACKDEVELOPMENT\assets\CSS_task\image-3.png" height="200" width="800"></image>
+    <dd>Both the colors in the first row, as well as the colors in the second row, only differ by 20 degrees in hue. Is the perceptual difference between them equal?</dd>
+    </dl>
+    <h3>How does LCH work?</h3>
+    <dl>
+    <dd>LCH stands for “Lightness Chroma Hue”. The parameters loosely correspond to HSL’s, however there are a few crucial differences:</dd><br>
+
+    <dd><b>The hue angles don’t fully correspond to HSL’s hues</b>. E.g. 0 is not red, but more of a magenta and 180 is not turquoise but more of a bluish green, and is exactly complementary.</dd>
+</dl>
+<image src="C:\Users\nisha\OneDrive\Desktop\MARCHFULLSTACKDEVELOPMENT\assets\CSS_task\image-8.png"></image>
+<p>
+<dl>
+    <dd>Note how these colors, while wildly different in hue, perceptually have the same lightness.<br></dd>
+    <dd>In HSL, saturation is a neat 0-100 percentage, since it’s a simple transformation of RGB into polar coordinates. In LCH however, <b>Chroma is theoretically unbounded</b>. LCH (like Lab) is designed to be able to represent the entire spectrum of human vision, and not all of these colors can be displayed by a screen, even a P3 screen. Not only is the maximum chroma different depending on screen gamut, it’s actually different per color.<br><br></dd>
+    <dd>This may be better understood with an example. For simplicity, assume you have a screen whose gamut exactly matches the sRGB color space (for comparison, the screen of a 2013 MacBook Air was about 60% of sRGB, although most modern screens are about 150% of sRGB, as discussed above). For L=50 H=180 (the cyan above), the maximum Chroma is only 35! For L=50 H=0 (the magenta above), Chroma can go up to 77 without exceeding the boundaries of sRGB. For L=50 H=320 (the purple above), it can go up to 108!<br></dd>
+    <dd>While the lack of boundaries can be somewhat unsettling (in people and in color spaces), don’t worry: if you specify a color that is not displayable in a given monitor, it will be scaled down so that it becomes visible while preserving its essence. After all, that’s not new: before monitors got gamuts wider than sRGB, this is what was happening with regular CSS colors when they were displayed in monitors with gamuts smaller than sRGB.</dd>
+    <dd>The new CSS Color 4 specification has added the new oklch() notation for declaring colors. In this article, we explain why this is important for design systems and color palettes.</dd>
+</dl>
+</p>
+
+<p>
+    <dl>
+        <dt>LAB#</dt>
+        <dd>LAB and LCH are defined in the specification as device-independent colors. LAB is a color space that can be accessed in software like Photoshop and is recommended if you want a color to look the same on-screen as, say, printed on a t-shirt. It uses three axes: lightness, followed by the a-axis (green to red) and b-axis (blue to yellow).<br><br></dd>
+        <dd>Lightness is expressed as a percentage, much like HSL, but can in fact exceed 100% when used with the lab() color function. Extra-bright whites can use a percentage of up to 400%. Values for the a and b axes can range from positive to negative. Two negative values will result in a color towards the green/blue end of the spectrum, while two positive values can give a more orange/red hue.</dd>
+    </dl>
+</p>
+
+<p>
+    <dl>
+        <h1><dt>OKLCH</dt></h1>
+        <dd>oklch() is a new way to define CSS colors. In oklch(L C H) or oklch(L C H / a) each item corresponds as follows:</dd>
+        <ul>
+            <li>L is perceived lightness (0%-100%). “Perceived” means that it has consistent lightness for our eyes, unlike L in hsl().</li>
+
+             <li> C is chroma, from gray to the most saturated color.</li>
+                
+             <li> H is the hue angle (0-360).</li>
+                
+            <li>a is opacity (0-1 or 0-100%).</li>
+        </ul>
+        <h3>The benefits of OKLCH:</h3>
+        <ol>
+            <li>OKLCH frees designers from the need to manually choose every color. They can define a formula, choose a few colors, and an entire design system palette is automatically generated.</li>
+
+            <li>OKLCH can be used for wide-gamut P3 colors. For instance, new devices (like those from Apple) can display more colors than old sRGB monitors, and we can use OKLCH to specify these new colors.</li>
+                
+            <li>Unlike hsl(), OKLCH is better for color modifications and palette generation. It uses perceptual lightness, so no more unexpected results, like we had with darken() in Sass.</li>
+                
+            <li>Further, with its predictable lightness, OKLCH provides better a11y.</li>
+                
+            <li>Unlike rgb() or hex (#ca0000), OKLCH is human readable. You can quickly and easily know which color an OKLCH value represents simply by looking at the numbers. OKLCH works like HSL, but it encodes lightness better than HSL.</li>
+        </ol>
+        But, that being said, alongside OKLCH comes two challenges:
+        <0l>
+            <li>With OKLCH and LCH, not all combinations of L, C, and H will result in colors that are supported by every monitor. Although browsers will try to find the closest supported color, it’s still safer to check colors using our color picker.</li>
+
+            <li>OKLCH is a new color space. At the time of this writing in 2023, its ecosystem is still limited, but we already have a palette generator, color picker, and many converters.</li>
+        </ol>
+    </dl>
+    <image src="C:\Users\nisha\OneDrive\Desktop\MARCHFULLSTACKDEVELOPMENT\assets\CSS_task\oklch-picker.png" height="300" width="1100"></image>
+</p>
+<p><h1>OKLAB</h1></p>
+<p>The oklab() functional notation expresses a given color in the Oklab color space, which attempts to mimic how color is perceived by the human eye.</p>
+<dl>
+    <dd>Oklab is a perceptual color space and is useful to:</dd>
+    <ul>
+        <li>Transform an image to grayscale, without changing its lightness.</li>
+
+        <li>Modify the saturation of colors, while keeping user perception of hue and lightness</li>
+            
+        <li>Create smooth and uniform gradients of colors (when interpolated manually, for example, in a canvas element).</li>
+            </ul>
+    </dl>
+    <oklab() works with a Cartesian coordinate system on the Oklab color space — a- and b-axes. It can represent a wider range of colors than RGB, including wide-gamut and P3 colors. If you want a polar color system, chroma and hue, use oklch().
+</body>
+</html>
